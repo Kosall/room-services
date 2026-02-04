@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: room-services		
+  data:
+    mongodb:
+      uri: mongodb://localhost:27019/rooms
+     
+logging:
+  level:
+    root: INFO
+    com.piseth.java.school: DEBUG
+server:
+  port: 8020
