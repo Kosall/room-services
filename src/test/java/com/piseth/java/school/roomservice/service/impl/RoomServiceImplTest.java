@@ -10,11 +10,12 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.piseth.java.school.roomservice.domain.Room;
-import com.piseth.java.school.roomservice.dto.RoomDTO;
-import com.piseth.java.school.roomservice.mapper.RoomMapper;
-import com.piseth.java.school.roomservice.repository.RoomCustomRepository;
-import com.piseth.java.school.roomservice.repository.RoomRepository;
+import com.kosal.java.learner.roomservice.domain.Room;
+import com.kosal.java.learner.roomservice.dto.RoomDTO;
+import com.kosal.java.learner.roomservice.mapper.RoomMapper;
+import com.kosal.java.learner.roomservice.repository.RoomCustomRepository;
+import com.kosal.java.learner.roomservice.repository.RoomRepository;
+import com.kosal.java.learner.roomservice.service.impl.RoomServiceImpl;
 
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;

@@ -3,11 +3,11 @@ spring:
     name: room-services		
   data:
     mongodb:
-      uri: mongodb://localhost:27019/rooms
+      uri: mongodb://localhost:27017/rooms
      
 logging:
   level:
     root: INFO
-    com.piseth.java.school: DEBUG
+    com.kosal.java.learner: DEBUG
 server:
   port: 8020
