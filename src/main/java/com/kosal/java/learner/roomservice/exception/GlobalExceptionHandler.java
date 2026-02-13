@@ -29,9 +29,31 @@ public class GlobalExceptionHandler {
 				exchange));
 	}
 	
+	
+	@ExceptionHandler(NotExist.class)
+	public Mono<ProblemDetail> handleNotExist(NotExist ex, ServerWebExchange exchange){
+		log.warn("Room Not Found: {}", ex.getMessage());
+		return Mono.just(problemFactory.create(
+				HttpStatus.NOT_FOUND, 
+				ex.getMessage(),
+				ErrorCode.NOT_EXIST.name(),
+				exchange));
+	}
+	
+	
+	@ExceptionHandler(DeleteNotFound.class)
+	public Mono<ProblemDetail> handleDeleteNotFound(DeleteNotFound ex, ServerWebExchange exchange){
+		log.warn("Room Not Found: {}", ex.getMessage());
+		return Mono.just(problemFactory.create(
+				HttpStatus.NOT_FOUND, 
+				ex.getMessage(),
+				ErrorCode.ROOM_NOT_FOUND.name() ,
+				exchange));
+	}
+	
 	@ExceptionHandler(WebExchangeBindException.class)
 	public Mono<ProblemDetail> handleConstraintViolation(WebExchangeBindException ex, ServerWebExchange exchange){
-		log.warn("Constraint violation: {}", ex.getMessage());
+		log.warn("Constrainst violation: {}", ex.getMessage());
 		return Mono.just(problemFactory.create(
 				HttpStatus.BAD_REQUEST, 
 				ex.getMessage(),

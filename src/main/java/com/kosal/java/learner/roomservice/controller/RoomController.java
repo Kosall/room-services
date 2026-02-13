@@ -1,5 +1,6 @@
 package com.kosal.java.learner.roomservice.controller;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -8,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.kosal.java.learner.roomservice.dto.PageDTO;
@@ -43,12 +45,14 @@ public class RoomController {
 	}
 	
 	@PutMapping("/{roomId}")
+	@Operation(summary = "Update room by ID", parameters = @Parameter(in = ParameterIn.PATH, name = "roomId"))
 	public Mono<RoomDTO> updateRoom(@PathVariable String roomId, @RequestBody RoomDTO roomDTO){
 		
 		return roomService.updateRoom(roomId, roomDTO);
 	}
 	
 	@DeleteMapping("/{roomId}")
+	@ResponseStatus(value = HttpStatus.NO_CONTENT)
 	public Mono<Void> deleteRoom(@PathVariable String roomId){
 		
 		return roomService.deleteRoom(roomId);

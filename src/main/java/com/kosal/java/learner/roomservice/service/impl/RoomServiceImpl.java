@@ -10,6 +10,8 @@ import com.kosal.java.learner.roomservice.domain.Room;
 import com.kosal.java.learner.roomservice.dto.PageDTO;
 import com.kosal.java.learner.roomservice.dto.RoomDTO;
 import com.kosal.java.learner.roomservice.dto.RoomFilterDTO;
+import com.kosal.java.learner.roomservice.exception.DeleteNotFound;
+import com.kosal.java.learner.roomservice.exception.NotExist;
 import com.kosal.java.learner.roomservice.exception.RoomNotFoundException;
 import com.kosal.java.learner.roomservice.mapper.RoomMapper;
 import com.kosal.java.learner.roomservice.repository.RoomCustomRepository;
@@ -58,7 +60,7 @@ public class RoomServiceImpl implements RoomService{
 		log.debug("Updating romm id: {} with data : {}", id, roomDTO);
 		
 		  return roomRepository.findById(id)
-				  	.switchIfEmpty(Mono.error(new RoomNotFoundException(id)))
+				  	.switchIfEmpty(Mono.error(new NotExist(id)))
 					.flatMap(existing ->{
 						roomMapper.updateRoomFromDTO(roomDTO, existing);
 						Mono<Room> monoRoom = roomRepository.save(existing);
@@ -72,7 +74,7 @@ public class RoomServiceImpl implements RoomService{
 	public Mono<Void> deleteRoom(String id) {
 		log.info("Deleting room with ID: {}",id);
 		return roomRepository.deleteById(id)
-				.switchIfEmpty(Mono.error(new RoomNotFoundException(id)))
+				.switchIfEmpty(Mono.error(new DeleteNotFound(id)))
 				.doOnSuccess(deleted -> log.info("Room deleted with ID: {}",id));
 	}
 

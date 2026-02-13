@@ -8,10 +8,10 @@ import lombok.Data;
 
 @Data
 public class RoomDTO {
-	private String id;
+//	private String id;
 	
 	@NotBlank(message = "Room name is required")
-	@Size(max = 100, message = "Room name must be at most 100 characters")
+	@Size(max =30, message = "Room name must be at most 30 characters")
 	private String name;
 	private Map<String, Object> attributes;
 	

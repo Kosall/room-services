@@ -10,7 +10,7 @@ import com.kosal.java.learner.roomservice.dto.RoomDTO;
 
 @Mapper(componentModel = "spring")
 public interface RoomMapper {
-	
+	@Mapping(target = "id", ignore = true)
 	Room toRoom(RoomDTO roomDTO);
 	
 	RoomDTO toRoomDTO(Room room);

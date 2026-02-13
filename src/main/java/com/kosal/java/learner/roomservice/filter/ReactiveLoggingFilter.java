@@ -20,24 +20,19 @@ public class ReactiveLoggingFilter implements WebFilter{
 	@Override
 	public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
 		// GET /api/rooms - 200 (81 ms)
-		
 		ServerHttpRequest request = exchange.getRequest();
 		ServerHttpResponse response = exchange.getResponse();
-		
 		Instant start = Instant.now();
-		String method = request.getMethod() != null? request.getMethod().name() : "UNKNOWN";
-		String path = request.getURI().getPath();
-		
-		log.info("➡️ {} {}", method, path);
-		
+		String method=request.getMethod()!=null? request.getMethod().name():"This isn't know to me!!!";
+		String path=request.getURI().getPath();
+		log.info("...=>{}--{}",method,path);
 		return chain.filter(exchange)
-				.doOnSuccess(done ->{
+				.doOnSuccess(did->{
 					Instant end = Instant.now();
-					Duration duration = Duration.between(start, end);
-					int status = response.getStatusCode() != null ? response.getStatusCode().value() : 0;
-					log.info("⬅️ {} {} - {} ({} ms)", method, path, status, duration.toMillis());
-				})
-				;
+					Duration durations = Duration.between(start, end);
+				int statuses= response.getStatusCode()!=null? response.getStatusCode().value():0;
+					log.info("<=...{} {}<->{}({} ms)",method,path,statuses,durations.toMillis());
+				});
 	}
 
 }
